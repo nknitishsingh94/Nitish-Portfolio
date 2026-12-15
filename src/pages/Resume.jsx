@@ -400,7 +400,7 @@ export default function Resume() {
           }}
         >
           <iframe
-            src="/Nitish Resume (1).pdf"
+            src="/Nitish-Resume-main.pdf"
             title="Nitish Singh Resume"
             style={{
               width: "100%",
@@ -414,7 +414,7 @@ export default function Resume() {
         {/* Download Button */}
         <div style={{ marginTop: 20 }}>
           <a
-            href="/Nitish Resume (1).pdf"
+            href="/Nitish-Resume-main.pdf"
             download
             className="web3-btn-primary"
           >
