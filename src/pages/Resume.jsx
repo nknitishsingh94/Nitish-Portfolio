@@ -59,7 +59,7 @@ export default function Resume() {
               4th Year B.Tech — Computer Science and Engineering | R.R Group of Institutions
             </p>
             <p style={{ margin: "4px 0", fontSize: 14, color: "#aaa" }}>
-              📍 Lucknow, Uttar Pradesh
+              📍 Lakshminagar, Delhi
             </p>
             <p style={{ margin: "4px 0", fontSize: 14, color: "#aaa" }}>
               ✉️ nknitishsingh92@gmail.com | 📞 (+91) 8795919866
@@ -158,13 +158,25 @@ export default function Resume() {
             💼 Experience & Internships
           </h4>
           <ul style={{ listStyle: "none", padding: 0, margin: 0, lineHeight: 1.8 }}>
+            <li style={{ marginTop: 8 }}>
+              <strong>Flutter Developer Trainee</strong> — Online Plateform - Tutedude <br />
+              <span style={{ color: "#aaa" }}>Ongoing</span>
+            </li>
             <li>
               <strong>Full Stack Developer Intern</strong> — The Getnow Company (Remote) <br />
-              <span style={{ color: "#aaa" }}>March 2024 – Present</span>
+              <span style={{ color: "#aaa" }}>March 2024 – Completed</span>
             </li>
             <li style={{ marginTop: 8 }}>
               <strong>Blockchain Development Trainee</strong> — Chroma Campus, Delhi <br />
-              <span style={{ color: "#aaa" }}>Ongoing</span>
+              <span style={{ color: "#aaa" }}>Completed</span>
+            </li>
+            <li style={{ marginTop: 8 }}>
+              <strong>Blockchain & Web3 Trainee</strong> — Online Plateform - Tutedude <br />
+              <span style={{ color: "#aaa" }}>Completed</span>
+            </li>
+            <li style={{ marginTop: 8 }}>
+              <strong>System Design Trainee</strong> — Online Plateform - Tutedude <br />
+              <span style={{ color: "#aaa" }}>Completed</span>
             </li>
             <li style={{ marginTop: 8 }}>
               <strong>MERN Stack Development Intern (45 Days)</strong> — Techpile <br />
