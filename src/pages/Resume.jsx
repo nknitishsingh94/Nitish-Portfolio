@@ -1,105 +1,110 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 
 export default function Resume() {
   return (
-    <section className="container" style={{ padding: "60px 0" }}>
-      <motion.div
-        className="card"
-        initial={{ opacity: 0, y: 40 }}
+    <section className="container" style={{ padding: "40px 0 60px" }}>
+      <Motion.div
+        className="web3-block"
+        initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
+        transition={{ duration: 0.65 }}
         style={{
-          background: "#0b0b0b",
-          borderRadius: 16,
-          padding: "40px 30px",
+          padding: "32px clamp(18px, 4vw, 34px)",
           color: "#e5e5e5",
-          boxShadow: "0 0 25px rgba(0, 153, 255, 0.1)",
         }}
       >
-        <motion.h2
+        <div className="web3-block-header">
+          <span className="web3-block-id">0x01 // VERIFIED RESUME</span>
+          <span className="web3-badge web3-badge--emerald">
+            <span className="web3-pulse-dot" />
+            B.TECH CSE (2022–2026)
+          </span>
+        </div>
+
+        <Motion.h2
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          style={{ fontSize: 28, color: "#00b4ff", marginBottom: 12 }}
+          transition={{ delay: 0.15 }}
+          style={{ fontSize: 30, color: "var(--accent)", margin: "0 0 6px" }}
         >
           📄 Resume
-        </motion.h2>
+        </Motion.h2>
 
-        <motion.p
+        <Motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.3 }}
-          style={{ color: "#aaa", marginBottom: 25 }}
+          transition={{ delay: 0.2 }}
+          style={{ color: "var(--muted)", margin: "0 0 24px" }}
         >
-          A quick glance at my journey.
-        </motion.p>
+          A structured Web3 &amp; full-stack snapshot of my experience, builds, and credentials.
+        </Motion.p>
 
-        {/* Profile Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
+        {/* Profile Header Block */}
+        <Motion.div
+          className="web3-block"
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
+          transition={{ delay: 0.25 }}
           style={{
             display: "flex",
             justifyContent: "space-between",
             alignItems: "flex-start",
             flexWrap: "wrap",
             gap: 20,
-            background: "rgba(255,255,255,0.03)",
-            padding: "24px 20px",
-            borderRadius: 12,
+            padding: "22px 20px",
           }}
         >
           <div>
-            <h3 style={{ fontSize: 24, color: "#00b4ff", marginBottom: 4 }}>
+            <h3 style={{ fontSize: 24, color: "var(--accent)", margin: "0 0 6px" }}>
               👨‍💻 Nitish Singh
             </h3>
-            <p style={{ marginTop: 8, fontSize: 15, color: "#ccc" }}>
+            <p style={{ margin: "6px 0", fontSize: 15, color: "#e2e8f0" }}>
               4th Year B.Tech — Computer Science and Engineering | R.R Group of Institutions
             </p>
-            <p style={{ margin: "4px 0", fontSize: 14, color: "#aaa" }}>
+            <p className="mono" style={{ margin: "6px 0", fontSize: 13, color: "var(--muted)" }}>
               📍 Lakshminagar, Delhi
             </p>
-            <p style={{ margin: "4px 0", fontSize: 14, color: "#aaa" }}>
+            <p className="mono" style={{ margin: "6px 0 0", fontSize: 13, color: "var(--muted)" }}>
               ✉️ nknitishsingh92@gmail.com | 📞 (+91) 8795919866
             </p>
           </div>
 
-          <motion.div
-            whileHover={{ scale: 1.05 }}
+          <Motion.div
+            whileHover={{ scale: 1.02 }}
+            className="web3-block"
             style={{
-              background: "linear-gradient(135deg, #00b4ff44, #0b0b0b)",
+              background: "linear-gradient(135deg, rgba(0, 229, 255, 0.12), rgba(10, 15, 29, 0.9))",
               borderRadius: 12,
-              padding: "14px 20px",
-              border: "1px solid rgba(255,255,255,0.1)",
-              maxWidth: 380,
+              padding: "14px 18px",
+              maxWidth: 400,
               fontSize: 14,
               lineHeight: 1.6,
             }}
           >
-            <strong style={{ color: "#00b4ff" }}>About Me / Summary:</strong>
-            <p style={{ marginTop: 6, color: "#ccc" }}>
-              Enthusiastic and detail-oriented MERN Stack Developer with hands-on experience in building responsive and dynamic web applications. Skilled in React.js, Node.js, Express.js, and MongoDB, with a strong focus on API integration, and backend logic. Passionate about full-stack development, problem solving and AI.
+            <strong className="mono" style={{ color: "var(--accent)", fontSize: 12 }}>
+              // ABOUT ME / SUMMARY
+            </strong>
+            <p style={{ margin: "8px 0 0", color: "#cbd5e1" }}>
+              Enthusiastic and detail-oriented Blockchain &amp; MERN Stack Developer with hands-on experience in building decentralized apps (dApps), smart contracts, and responsive full-stack web applications using Solidity, TypeScript, React.js, Node.js, Express.js, and MongoDB.
             </p>
-          </motion.div>
-        </motion.div>
+          </Motion.div>
+        </Motion.div>
 
-        {/* Achievements / Certifications Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
+        {/* Achievements / Certifications Block */}
+        <Motion.div
+          className="web3-block"
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.55 }}
-          style={{
-            marginTop: 40,
-            border: "1px solid rgba(255,255,255,0.1)",
-            borderRadius: 12,
-            padding: "20px 24px",
-            background: "rgba(255,255,255,0.03)",
-          }}
+          transition={{ delay: 0.35 }}
+          style={{ marginTop: 26, padding: "20px 22px" }}
         >
-          <h4 style={{ fontSize: 20, color: "#00b4ff", marginBottom: 12 }}>
-            🏅 Achievements & Certifications
+          <div className="web3-block-header">
+            <span className="web3-block-id">BLK #01 // CREDENTIALS</span>
+            <span className="web3-badge">ACHIEVEMENTS</span>
+          </div>
+          <h4 style={{ fontSize: 20, color: "var(--accent)", margin: "0 0 12px" }}>
+            🏅 Achievements &amp; Certifications
           </h4>
           <ul style={{ listStyle: "none", padding: 0, margin: 0, lineHeight: 1.9 }}>
             <li>
@@ -111,7 +116,8 @@ export default function Resume() {
                 href="https://trainings.internshala.com/s/v/3449397/8caff99b"
                 target="_blank"
                 rel="noreferrer"
-                style={{ color: "#00b4ff", textDecoration: "none", marginLeft: 6 }}
+                className="mono"
+                style={{ color: "var(--accent)", textDecoration: "none", marginLeft: 6, fontSize: 13 }}
               >
                 [View Credential ↗]
               </a>
@@ -122,7 +128,8 @@ export default function Resume() {
                 href="https://leetcode.com/u/nitishsingh78004/"
                 target="_blank"
                 rel="noreferrer"
-                style={{ color: "#00b4ff", textDecoration: "none", marginLeft: 6 }}
+                className="mono"
+                style={{ color: "var(--accent)", textDecoration: "none", marginLeft: 6, fontSize: 13 }}
               >
                 [LeetCode Profile ↗]
               </a>
@@ -133,149 +140,171 @@ export default function Resume() {
                 href="https://www.hackerrank.com/profile/nknitishsingh92"
                 target="_blank"
                 rel="noreferrer"
-                style={{ color: "#00b4ff", textDecoration: "none", marginLeft: 6 }}
+                className="mono"
+                style={{ color: "var(--accent)", textDecoration: "none", marginLeft: 6, fontSize: 13 }}
               >
                 [HackerRank Profile ↗]
               </a>
             </li>
           </ul>
-        </motion.div>
+        </Motion.div>
 
-        {/* Experience & Internships Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
+        {/* Experience & Internships Block */}
+        <Motion.div
+          className="web3-block"
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
-          style={{
-            marginTop: 30,
-            border: "1px solid rgba(255,255,255,0.1)",
-            borderRadius: 12,
-            padding: "20px 24px",
-            background: "rgba(255,255,255,0.03)",
-          }}
+          transition={{ delay: 0.4 }}
+          style={{ marginTop: 24, padding: "20px 22px" }}
         >
-          <h4 style={{ fontSize: 20, color: "#00b4ff", marginBottom: 12 }}>
-            💼 Experience & Internships
+          <div className="web3-block-header">
+            <span className="web3-block-id">BLK #02 // WORK &amp; TRAINING</span>
+            <span className="web3-badge web3-badge--emerald">EXPERIENCE</span>
+          </div>
+          <h4 style={{ fontSize: 20, color: "var(--accent)", margin: "0 0 12px" }}>
+            💼 Experience &amp; Internships
           </h4>
           <ul style={{ listStyle: "none", padding: 0, margin: 0, lineHeight: 1.8 }}>
-            <li style={{ marginTop: 8 }}>
-              <strong>Flutter Developer Trainee</strong> — Online Plateform - Tutedude <br />
-              <span style={{ color: "#aaa" }}>Ongoing</span>
-            </li>
             <li>
+              <strong>Flutter Developer Trainee</strong> — Online Platform - Tutedude <br />
+              <span className="mono" style={{ color: "var(--accent-3)", fontSize: 12 }}>Ongoing</span>
+            </li>
+            <li style={{ marginTop: 10 }}>
               <strong>Full Stack Developer Intern</strong> — The Getnow Company (Remote) <br />
-              <span style={{ color: "#aaa" }}>March 2024 – Completed</span>
+              <span className="mono" style={{ color: "var(--muted)", fontSize: 12 }}>March 2024 – Completed</span>
             </li>
-            <li style={{ marginTop: 8 }}>
+            <li style={{ marginTop: 10 }}>
               <strong>Blockchain Development Trainee</strong> — Chroma Campus, Delhi <br />
-              <span style={{ color: "#aaa" }}>Completed</span>
+              <span className="mono" style={{ color: "var(--muted)", fontSize: 12 }}>Completed</span>
             </li>
-            <li style={{ marginTop: 8 }}>
-              <strong>Blockchain & Web3 Trainee</strong> — Online Plateform - Tutedude <br />
-              <span style={{ color: "#aaa" }}>Completed</span>
+            <li style={{ marginTop: 10 }}>
+              <strong>Blockchain &amp; Web3 Trainee</strong> — Online Platform - Tutedude <br />
+              <span className="mono" style={{ color: "var(--muted)", fontSize: 12 }}>Completed</span>
             </li>
-            <li style={{ marginTop: 8 }}>
-              <strong>System Design Trainee</strong> — Online Plateform - Tutedude <br />
-              <span style={{ color: "#aaa" }}>Completed</span>
+            <li style={{ marginTop: 10 }}>
+              <strong>System Design Trainee</strong> — Online Platform - Tutedude <br />
+              <span className="mono" style={{ color: "var(--muted)", fontSize: 12 }}>Completed</span>
             </li>
-            <li style={{ marginTop: 8 }}>
+            <li style={{ marginTop: 10 }}>
               <strong>MERN Stack Development Intern (45 Days)</strong> — Techpile <br />
-              <span style={{ color: "#aaa" }}>Completed</span>
+              <span className="mono" style={{ color: "var(--muted)", fontSize: 12 }}>Completed</span>
             </li>
-            <li style={{ marginTop: 8 }}>
+            <li style={{ marginTop: 10 }}>
               <strong>Web Development Intern</strong> — Internshala <br />
-              <span style={{ color: "#aaa" }}>Completed</span>
+              <span className="mono" style={{ color: "var(--muted)", fontSize: 12 }}>Completed</span>
             </li>
-            <li style={{ marginTop: 8 }}>
+            <li style={{ marginTop: 10 }}>
               <strong>Python Intern</strong> — Internshala <br />
-              <span style={{ color: "#aaa" }}>Completed</span>
+              <span className="mono" style={{ color: "var(--muted)", fontSize: 12 }}>Completed</span>
             </li>
           </ul>
-        </motion.div>
+        </Motion.div>
 
-        {/* Education Section with Border Box */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
+        {/* Education Block */}
+        <Motion.div
+          className="web3-block"
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.7 }}
-          style={{
-            marginTop: 30,
-            border: "1px solid rgba(255,255,255,0.1)",
-            borderRadius: 12,
-            padding: "20px 24px",
-            background: "rgba(255,255,255,0.03)",
-          }}
+          transition={{ delay: 0.45 }}
+          style={{ marginTop: 24, padding: "20px 22px" }}
         >
-          <h4 style={{ fontSize: 20, color: "#00b4ff", marginBottom: 12 }}>
+          <div className="web3-block-header">
+            <span className="web3-block-id">BLK #03 // ACADEMICS</span>
+            <span className="web3-badge">EDUCATION</span>
+          </div>
+          <h4 style={{ fontSize: 20, color: "var(--accent)", margin: "0 0 12px" }}>
             🎓 Education
           </h4>
           <ul style={{ listStyle: "none", padding: 0, margin: 0, lineHeight: 1.8 }}>
             <li>
-              <strong>B.Tech | R.Rgroup of institutions, Lucknow</strong> (2022–2026) <br />
-              <span style={{ color: "#ccc" }}>Field of Study: Computer Science and Engineering</span> <br />
-              <span style={{ color: "#00b4ff" }}>Current CGPA: 7.4 CGPA</span>
+              <strong>B.Tech | R.R Group of Institutions, Lucknow</strong> (2022–2026) <br />
+              <span style={{ color: "#cbd5e1" }}>Field of Study: Computer Science and Engineering</span> <br />
+              <span className="mono" style={{ color: "var(--accent)", fontSize: 13 }}>Current CGPA: 7.4 CGPA</span>
             </li>
             <li style={{ marginTop: 10 }}>
               <strong>12th | J. Inter College (U.P Board)</strong> (2020–2022) <br />
-              <span style={{ color: "#aaa" }}>Aggregate: 74%</span>
+              <span className="mono" style={{ color: "var(--muted)", fontSize: 13 }}>Aggregate: 74%</span>
             </li>
             <li style={{ marginTop: 10 }}>
               <strong>10th | J. Inter College (U.P Board)</strong> (2018–2020) <br />
-              <span style={{ color: "#aaa" }}>Aggregate: 78%</span>
+              <span className="mono" style={{ color: "var(--muted)", fontSize: 13 }}>Aggregate: 78%</span>
             </li>
           </ul>
-        </motion.div>
+        </Motion.div>
 
-        {/* Projects */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
+        {/* Key Projects Block */}
+        <Motion.div
+          className="web3-block"
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8 }}
-          style={{ marginTop: 40 }}
+          transition={{ delay: 0.5 }}
+          style={{ marginTop: 24, padding: "20px 22px" }}
         >
-          <h4 style={{ fontSize: 20, color: "#00b4ff", marginBottom: 12 }}>🚀 Key Projects</h4>
+          <div className="web3-block-header">
+            <span className="web3-block-id">BLK #04 // DEPLOYMENTS</span>
+            <span className="web3-badge web3-badge--violet">KEY PROJECTS</span>
+          </div>
+          <h4 style={{ fontSize: 20, color: "var(--accent)", margin: "0 0 12px" }}>
+            🚀 Key Projects
+          </h4>
           <ul style={{ listStyle: "none", padding: 0, margin: 0, lineHeight: 1.9 }}>
             <li>
+              ⛓️ <strong>LOR — Decentralized Letter of Recommendation DApp:</strong> Ethereum DApp for on-chain student registration, faculty LoR approvals, wallet-signature role authentication, and IPFS document storage via Pinata.{" "}
+              <span className="mono" style={{ color: "var(--accent)", fontSize: 12 }}>(Solidity, Hardhat, React, Ethers.js v6, IPFS, Sepolia)</span>{" "}
+              <a href="https://lo-r-dapps.vercel.app/" target="_blank" rel="noreferrer" className="mono" style={{ color: "var(--accent-3)", textDecoration: "none", fontSize: 13 }}>[Live DApp ↗]</a>
+            </li>
+            <li style={{ marginTop: 12 }}>
               ⚡ <strong>Smart100X (Automation and Scheduling Website):</strong> Designed to help businesses automate customer engagement, increase lead conversions, reduce manual effort, and manage all customer interactions from a centralized platform.{" "}
-              <span style={{ color: "#00b4ff", fontSize: 13 }}>(Technology: MERN + Supabase)</span>{" "}
-              <a href="https://dm-automation-alpha.vercel.app" target="_blank" rel="noreferrer" style={{ color: "#00b4ff", textDecoration: "none" }}>[Live Demo ↗]</a>
+              <span className="mono" style={{ color: "var(--accent)", fontSize: 12 }}>(MERN + Supabase)</span>{" "}
+              <a href="https://dm-automation-alpha.vercel.app" target="_blank" rel="noreferrer" className="mono" style={{ color: "var(--accent-3)", textDecoration: "none", fontSize: 13 }}>[Live Demo ↗]</a>
             </li>
             <li style={{ marginTop: 12 }}>
-              🏠 <strong>Real-Estate Website (PropertyX):</strong> Developed a secure and efficient Real-Estate using MERN, utilizing randomization techniques to create suitable and practical use cases in real life.{" "}
-              <span style={{ color: "#00b4ff", fontSize: 13 }}>(Technology: MERN)</span>{" "}
-              <a href="https://property-x-seven.vercel.app" target="_blank" rel="noreferrer" style={{ color: "#00b4ff", textDecoration: "none" }}>[Live Demo ↗]</a>
+              🏠 <strong>Real-Estate Website (PropertyX):</strong> Developed a secure and efficient Real-Estate marketplace using MERN with advanced search filters and agent workflows.{" "}
+              <span className="mono" style={{ color: "var(--accent)", fontSize: 12 }}>(MERN)</span>{" "}
+              <a href="https://property-x-seven.vercel.app" target="_blank" rel="noreferrer" className="mono" style={{ color: "var(--accent-3)", textDecoration: "none", fontSize: 13 }}>[Live Demo ↗]</a>
             </li>
             <li style={{ marginTop: 12 }}>
-              💜 <strong>Vibely chat and calling Website:</strong> Built to help connect privately and chat with each other in private with real-time audio/video calls.{" "}
-              <span style={{ color: "#00b4ff", fontSize: 13 }}>(Technology: TypeScript, Next.js, WebRTC)</span>{" "}
-              <a href="https://vibely-sigma-roan.vercel.app" target="_blank" rel="noreferrer" style={{ color: "#00b4ff", textDecoration: "none" }}>[Live Demo ↗]</a>
+              💜 <strong>Vibely Chat and Calling Website:</strong> Built to help connect privately and chat in real time with voice/video calls.{" "}
+              <span className="mono" style={{ color: "var(--accent)", fontSize: 12 }}>(TypeScript, Next.js, WebRTC)</span>{" "}
+              <a href="https://vibely-sigma-roan.vercel.app" target="_blank" rel="noreferrer" className="mono" style={{ color: "var(--accent-3)", textDecoration: "none", fontSize: 13 }}>[Live Demo ↗]</a>
             </li>
             <li style={{ marginTop: 12 }}>
-              ⚖️ <strong>Legel-AI Website:</strong> Provides informational legal assistance, contract analysis, and automated legal drafting with Gemini API.{" "}
-              <span style={{ color: "#00b4ff", fontSize: 13 }}>(Technology: React.js, CSS, JavaScript, Gemini API)</span>{" "}
-              <a href="https://legel-ai.vercel.app" target="_blank" rel="noreferrer" style={{ color: "#00b4ff", textDecoration: "none" }}>[Live Demo ↗]</a>
+              ⚖️ <strong>Legel-AI Website:</strong> Provides informational legal assistance, contract analysis, and automated legal drafting.{" "}
+              <span className="mono" style={{ color: "var(--accent)", fontSize: 12 }}>(React.js, FastAPI, Python, Supabase)</span>{" "}
+              <a href="https://legel-ai.vercel.app" target="_blank" rel="noreferrer" className="mono" style={{ color: "var(--accent-3)", textDecoration: "none", fontSize: 13 }}>[Live Demo ↗]</a>
             </li>
             <li style={{ marginTop: 12 }}>
               📊 <strong>Report-Matching Website:</strong> Developed a tool to compare master reports with multiple smaller reports using Caller IDs, extension numbers, and date-wise records.{" "}
-              <span style={{ color: "#00b4ff", fontSize: 13 }}>(Technology: React.js, CSS, JavaScript, Gemini API)</span>{" "}
-              <a href="https://report-matching-luke.vercel.app" target="_blank" rel="noreferrer" style={{ color: "#00b4ff", textDecoration: "none" }}>[Live Demo ↗]</a>
+              <span className="mono" style={{ color: "var(--accent)", fontSize: 12 }}>(React.js, Node.js, Express)</span>{" "}
+              <a href="https://report-matching-luke.vercel.app" target="_blank" rel="noreferrer" className="mono" style={{ color: "var(--accent-3)", textDecoration: "none", fontSize: 13 }}>[Live Demo ↗]</a>
             </li>
           </ul>
-        </motion.div>
+        </Motion.div>
 
-        {/* Skills */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
+        {/* Skills Block */}
+        <Motion.div
+          className="web3-block"
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1 }}
-          style={{ marginTop: 40 }}
+          transition={{ delay: 0.55 }}
+          style={{ marginTop: 24, padding: "20px 22px" }}
         >
-          <h4 style={{ fontSize: 20, color: "#00b4ff", marginBottom: 12 }}>⚙️ Skills</h4>
+          <div className="web3-block-header">
+            <span className="web3-block-id">BLK #05 // CAPABILITIES</span>
+            <span className="web3-badge">SKILLS</span>
+          </div>
+          <h4 style={{ fontSize: 20, color: "var(--accent)", margin: "0 0 12px" }}>⚙️ Skills</h4>
 
           <div style={{ marginBottom: 16 }}>
-            <p style={{ color: "#aaa", fontSize: 14, marginBottom: 8 }}><strong>Hard Skills:</strong></p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+            <p className="mono" style={{ color: "var(--muted)", fontSize: 12, margin: "0 0 8px" }}>
+              // HARD SKILLS
+            </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
               {[
+                "Solidity",
+                "Hardhat",
+                "Ethers.js v6",
+                "IPFS / Pinata",
                 "TypeScript",
                 "MERN Stack",
                 "React.js",
@@ -283,35 +312,28 @@ export default function Resume() {
                 "Express.js",
                 "MongoDB",
                 "Supabase (SQL)",
-                "Blockchain (Basic)",
-                "Solidity",
                 "Python",
                 "Git & GitHub",
                 "DSA",
                 "OOP",
                 "DBMS",
-                "Communication Skills",
               ].map((skill) => (
-                <motion.span
+                <Motion.span
                   key={skill}
-                  whileHover={{ scale: 1.1, backgroundColor: "rgba(0,180,255,0.3)" }}
-                  style={{
-                    background: "rgba(255,255,255,0.05)",
-                    padding: "6px 12px",
-                    borderRadius: 8,
-                    fontSize: 13,
-                    color: "#ccc",
-                  }}
+                  className="web3-pill"
+                  whileHover={{ scale: 1.06, borderColor: "var(--accent)" }}
                 >
                   {skill}
-                </motion.span>
+                </Motion.span>
               ))}
             </div>
           </div>
 
           <div>
-            <p style={{ color: "#aaa", fontSize: 14, marginBottom: 8 }}><strong>Soft Skills:</strong></p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+            <p className="mono" style={{ color: "var(--muted)", fontSize: 12, margin: "0 0 8px" }}>
+              // SOFT SKILLS
+            </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
               {[
                 "Problem Solving",
                 "Collaboration",
@@ -320,35 +342,29 @@ export default function Resume() {
                 "Leadership",
                 "Critical Thinking",
               ].map((skill) => (
-                <motion.span
+                <Motion.span
                   key={skill}
-                  whileHover={{ scale: 1.1, backgroundColor: "rgba(0,180,255,0.3)" }}
-                  style={{
-                    background: "rgba(255,255,255,0.05)",
-                    padding: "6px 12px",
-                    borderRadius: 8,
-                    fontSize: 13,
-                    color: "#ccc",
-                  }}
+                  className="web3-pill"
+                  whileHover={{ scale: 1.06, borderColor: "var(--accent)" }}
                 >
                   {skill}
-                </motion.span>
+                </Motion.span>
               ))}
             </div>
           </div>
-        </motion.div>
+        </Motion.div>
 
         {/* Coding & Social Profiles */}
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.4 }}
+          transition={{ delay: 0.6 }}
           style={{
             display: "flex",
             justifyContent: "center",
             flexWrap: "wrap",
-            gap: 25,
-            marginTop: 40,
+            gap: 20,
+            marginTop: 32,
           }}
         >
           {[
@@ -357,34 +373,30 @@ export default function Resume() {
             { name: "💻 GitHub", link: "https://github.com/Nitish78004" },
             { name: "💼 LinkedIn", link: "https://www.linkedin.com/in/nitishsingh27/" },
           ].map((site) => (
-            <motion.a
+            <Motion.a
               key={site.name}
               href={site.link}
               target="_blank"
               rel="noreferrer"
-              whileHover={{ scale: 1.1, color: "#00b4ff" }}
-              style={{
-                color: "#ccc",
-                textDecoration: "none",
-                fontSize: 15,
-                fontWeight: 500,
-              }}
+              whileHover={{ scale: 1.06 }}
+              className="web3-btn-outline"
+              style={{ padding: "8px 16px", fontSize: 14 }}
             >
               {site.name}
-            </motion.a>
+            </Motion.a>
           ))}
-        </motion.div>
+        </Motion.div>
 
         {/* PDF Viewer */}
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
+          transition={{ delay: 0.65 }}
           style={{
-            marginTop: 50,
+            marginTop: 36,
             borderRadius: 12,
             overflow: "hidden",
-            border: "1px solid rgba(255,255,255,0.1)",
+            border: "1px solid var(--border-block)",
           }}
         >
           <iframe
@@ -394,34 +406,22 @@ export default function Resume() {
               width: "100%",
               height: "650px",
               border: "none",
-              background: "#111",
+              background: "#0b101d",
             }}
           />
-        </motion.div>
+        </Motion.div>
 
         {/* Download Button */}
-        <motion.a
-          href="/Nitish Resume (1).pdf"
-          download
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          style={{
-            display: "inline-block",
-            marginTop: 20,
-            background: "#00b4ff",
-            color: "#fff",
-            padding: "10px 22px",
-            borderRadius: 8,
-            textDecoration: "none",
-            fontWeight: 500,
-            letterSpacing: 0.3,
-          }}
-        >
-          ⬇️ Download Resume
-        </motion.a>
-
-
-      </motion.div>
+        <div style={{ marginTop: 20 }}>
+          <a
+            href="/Nitish Resume (1).pdf"
+            download
+            className="web3-btn-primary"
+          >
+            ⬇️ Download Resume PDF
+          </a>
+        </div>
+      </Motion.div>
     </section>
   );
 }

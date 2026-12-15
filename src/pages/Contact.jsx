@@ -1,7 +1,5 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
-import emailjs from '@emailjs/browser';
-
+import { motion as Motion } from "framer-motion";
 
 import githubLogo from "../../public/github.png";
 import linkedinLogo from "../../public/linkedin.png";
@@ -26,7 +24,6 @@ export default function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // Basic validation
     if (!form.name || !form.contact || !form.subject || !form.message) {
       setStatus("⚠️ Please fill in all fields.");
       return;
@@ -60,7 +57,6 @@ export default function Contact() {
           setStatus("✅ Message sent successfully!");
           setForm({ name: "", contact: "", subject: "", message: "" });
         } else {
-          // Sometimes it requires activation first
           setStatus("✅ Message sent! (Check your email to activate if first time)");
           setForm({ name: "", contact: "", subject: "", message: "" });
         }
@@ -73,11 +69,7 @@ export default function Contact() {
 
   const quickLinks = [
     { img: githubLogo, title: "GitHub", link: "https://github.com/Nitish78004" },
-    {
-      img: linkedinLogo,
-      title: "LinkedIn",
-      link: "https://www.linkedin.com/in/nitishsingh27",
-    },
+    { img: linkedinLogo, title: "LinkedIn", link: "https://www.linkedin.com/in/nitishsingh27" },
     { img: gmailLogo, title: "Email", link: "mailto:nknitishsingh92@gmail.com" },
     { img: whatsappLogo, title: "WhatsApp", link: "https://wa.me/+918795919866" },
     { img: instagramLogo, title: "Instagram", link: "https://www.instagram.com/nitish_nk_8795/" },
@@ -93,54 +85,58 @@ export default function Contact() {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "flex-start",
-        background: "radial-gradient(circle at 25% 25%, rgba(0,255,200,0.08), transparent 80%)",
         color: "#fff",
-        padding: "2rem 1.5rem 4rem",
+        padding: "2.5rem 1.5rem 4rem",
         textAlign: "center",
       }}
     >
-      <motion.h1
+      <span className="web3-badge" style={{ marginBottom: "12px" }}>
+        <span className="web3-pulse-dot" />
+        0x01 // DIRECT TRANSMISSION
+      </span>
+
+      <Motion.h1
         initial={{ opacity: 0, y: -15 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7 }}
+        transition={{ duration: 0.6 }}
         style={{
-          fontSize: "2.6rem",
-          margin: "1.5rem 0 0.5rem 0",
-          background: "linear-gradient(90deg, var(--accent), var(--accent-2))",
+          fontSize: "clamp(2rem, 4vw, 2.7rem)",
+          margin: "0.2rem 0 0.6rem",
+          background: "linear-gradient(90deg, var(--accent), var(--accent-3))",
           WebkitBackgroundClip: "text",
           color: "transparent",
         }}
       >
-        Let’s Connect & Collaborate 🤝
-      </motion.h1>
+        Let’s Connect &amp; Collaborate 🤝
+      </Motion.h1>
 
-      <motion.p
+      <Motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 0.3, duration: 0.8 }}
+        transition={{ delay: 0.2, duration: 0.7 }}
         style={{
-          fontSize: "1.1rem",
-          color: "rgba(255,255,255,0.8)",
-          maxWidth: "700px",
+          fontSize: "1.05rem",
+          color: "var(--muted)",
+          maxWidth: "660px",
           marginBottom: "2rem",
           lineHeight: 1.6,
         }}
       >
-        Whether it’s a new project, a collaboration, or just to say hi — I’d love to hear from you!
-      </motion.p>
+        Whether it’s a Web3 DApp, a full-stack product, or a collaboration — send a message below.
+      </Motion.p>
 
       {/* 🌟 Quick Links */}
-      <motion.div
+      <Motion.div
         style={{
           display: "flex",
           flexWrap: "wrap",
           justifyContent: "center",
-          gap: "25px",
+          gap: "22px",
           marginBottom: "2.2rem",
         }}
       >
         {quickLinks.map((item, i) => (
-          <motion.a
+          <Motion.a
             key={i}
             href={item.link}
             target="_blank"
@@ -148,7 +144,7 @@ export default function Contact() {
             whileHover={{ scale: 1.15, rotate: 5 }}
             transition={{ type: "spring", stiffness: 250 }}
           >
-            <motion.img
+            <Motion.img
               src={item.img}
               alt={item.title}
               animate={{ y: [0, -6, 0] }}
@@ -158,33 +154,41 @@ export default function Contact() {
                 ease: "easeInOut",
               }}
               style={{
-                width: "60px",
-                height: "60px",
+                width: "56px",
+                height: "56px",
                 borderRadius: "50%",
                 objectFit: "cover",
                 border: "2px solid var(--accent)",
-                background: "rgba(255,255,255,0.05)",
+                background: "rgba(10, 15, 29, 0.8)",
                 padding: "8px",
               }}
             />
-          </motion.a>
+          </Motion.a>
         ))}
-      </motion.div>
+      </Motion.div>
 
-      {/* 💌 Contact Form */}
-      <motion.form
+      {/* 💌 Contact Form Block */}
+      <Motion.form
         onSubmit={handleSubmit}
-        initial={{ opacity: 0, y: 30 }}
+        className="web3-block"
+        initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.4, duration: 0.9 }}
+        transition={{ delay: 0.3, duration: 0.7 }}
         style={{
           display: "flex",
           flexDirection: "column",
           gap: "14px",
           width: "100%",
-          maxWidth: "500px",
+          maxWidth: "540px",
+          padding: "24px",
+          textAlign: "left",
         }}
       >
+        <div className="web3-block-header" style={{ marginBottom: "6px" }}>
+          <span className="web3-block-id">MSG_BLOCK // ENCRYPTED FORM</span>
+          <span className="web3-badge web3-badge--emerald">ONLINE</span>
+        </div>
+
         <input
           type="text"
           name="name"
@@ -193,7 +197,7 @@ export default function Contact() {
           onChange={handleChange}
           required
           aria-label="Your name"
-          style={inputStyle}
+          className="contact-input"
         />
         <input
           type="text"
@@ -203,7 +207,7 @@ export default function Contact() {
           onChange={handleChange}
           required
           aria-label="Your contact info"
-          style={inputStyle}
+          className="contact-input"
         />
         <input
           type="text"
@@ -213,7 +217,7 @@ export default function Contact() {
           onChange={handleChange}
           required
           aria-label="Subject"
-          style={inputStyle}
+          className="contact-input"
         />
         <textarea
           name="message"
@@ -223,46 +227,31 @@ export default function Contact() {
           required
           rows="5"
           aria-label="Your message"
-          style={{ ...inputStyle, resize: "none" }}
+          className="contact-input"
+          style={{ resize: "none" }}
         />
-        <motion.button
+        <Motion.button
           type="submit"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          style={{
-            padding: "12px",
-            background: "linear-gradient(90deg, var(--accent), var(--accent-2))",
-            border: "none",
-            borderRadius: "8px",
-            color: "#fff",
-            fontWeight: "600",
-            cursor: "pointer",
-          }}
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+          className="web3-btn-primary"
+          style={{ width: "100%", padding: "12px", marginTop: "4px" }}
         >
           🚀 Send Message
-        </motion.button>
+        </Motion.button>
 
-        {/* Animated status */}
         {status && (
-          <motion.p
+          <Motion.p
             initial={{ opacity: 0, y: 5 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
-            style={{ marginTop: 10, color: "#0ff", fontWeight: 500 }}
+            className="mono"
+            style={{ marginTop: 8, color: "var(--accent)", fontWeight: 500, textAlign: "center", fontSize: "0.9rem" }}
           >
             {status}
-          </motion.p>
+          </Motion.p>
         )}
-      </motion.form>
+      </Motion.form>
     </section>
   );
 }
-
-const inputStyle = {
-  padding: "12px",
-  borderRadius: "8px",
-  border: "none",
-  background: "rgba(255,255,255,0.08)",
-  color: "#fff",
-  outline: "none",
-};

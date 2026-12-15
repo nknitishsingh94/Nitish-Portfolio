@@ -1,103 +1,162 @@
-/* ---------- Header: smaller, left-aligned, no big gaps ---------- */
+/* ---------- Skills Page Web3 Styling ---------- */
+.skills-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px 70px;
+}
+
 .skills-header {
-  text-align: left;        /* align header to left */
-  margin: 10px 0 12px 4%;     /* remove big top/bottom gaps, small left offset to match orbs */
-  padding: 0;
-  max-width: calc(100% - 8%); 
+  text-align: center;
+  margin: 0 auto 28px;
+  max-width: 720px;
 }
 
 .skills-header h2 {
-  font-size: 1.25rem;      /* smaller title */
-  color: #00ffe0;
-  font-weight: 600;
-  margin: 0;               /* remove default margin so there's no extra gap */
-  line-height: 1.05;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  color: #fff;
+  font-weight: 700;
+  margin: 10px 0 8px;
+  line-height: 1.15;
 }
 
-.underline {
-  width: 60px;
-  height: 2px;
-  background: #00ffe0;
-  margin: 6px 0 8px 0;     /* left aligned under title */
+.skills-header h2 span {
+  color: var(--accent);
 }
 
-/* subtitle (small & tight) */
+.skills-underline {
+  width: 84px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-3));
+  margin: 0 auto 14px;
+}
+
 .skills-header p {
-  color: #b0b0b0;
-  font-size: 0.95rem;
+  color: var(--muted);
+  font-size: 1rem;
   margin: 0;
-  padding: 0;
 }
 
-/* ---------- Orb area: narrower margins and reduced height ---------- */
+/* ---------- Floating Orb Stage ---------- */
 .skills-stage {
   position: relative;
-  width: 94%;              /* slightly wider so less left/right margin */
-  max-width: 1200px;
-  height: 360px;           /* reduced height (change this number to your exact preference) */
-  margin: 20px auto;       /* small vertical gap only */
-  border-radius: 14px;
-  background: radial-gradient(circle at 50% 50%, #080808, #0f0f0f);
-  box-shadow: inset 0 0 40px rgba(0, 255, 255, 0.08);
+  width: 100%;
+  max-width: 1180px;
+  height: 500px;
+  margin: 24px auto 48px;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(0, 229, 255, 0.08), rgba(6, 10, 20, 0.96) 72%),
+    linear-gradient(rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
+  background-size: auto, 36px 36px, 36px 36px;
+  border: 1px solid var(--border-block);
+  box-shadow:
+    inset 0 0 60px rgba(0, 229, 255, 0.08),
+    0 18px 40px rgba(0, 0, 0, 0.5);
   overflow: hidden;
 }
 
-/* Shrink the orbs themselves (logo + text) without touching skill-table */
 .skill-circle {
   position: absolute;
-  width: 68px;             /* smaller orb */
-  height: 68px;            /* smaller orb */
+  width: 104px;
+  height: 104px;
   border-radius: 50%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: rgba(0, 255, 255, 0.04);
-  border: 1px solid rgba(0, 255, 255, 0.18);
-  backdrop-filter: blur(6px);
+  background: rgba(10, 16, 30, 0.82);
+  border: 1px solid rgba(0, 229, 255, 0.28);
+  backdrop-filter: blur(8px);
   cursor: pointer;
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
 .skill-circle img {
-  width: 28px;             /* smaller icon */
-  height: 28px;
-  margin-bottom: 2px;      /* very small gap */
-  filter: drop-shadow(0 0 6px rgba(0, 255, 255, 0.36)) brightness(1.1);
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  margin-bottom: 5px;
+  filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.36)) brightness(1.15);
 }
 
 .skill-circle span {
-  font-size: 10px;         /* smaller label */
-  color: rgba(180, 255, 255, 0.9);
-  line-height: 1;
-  margin: 0;
-  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(207, 250, 254, 0.95);
+  line-height: 1.1;
 }
 
-/* ---------- Ensure bottom skill boxes are unchanged ---------- */
-/* Keep your existing styles for .skills-table, .skills-row, .skill-box */
-/* (if you previously had them, they remain valid and won't be impacted) */
-
-/* Example: if needed, re-declare to ensure no inherited changes */
+/* ---------- Web3 Skill Blocks Grid ---------- */
 .skills-table {
-  margin-top: 50px;
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-}
-
-.skills-row {
-  display: flex;
-  justify-content: center;
-  gap: 32px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 22px;
 }
 
 .skill-box {
-  background: linear-gradient(145deg, #080808 0%, #0f0f0f 100%);
-  border: 1px solid rgba(0, 255, 255, 0.12);
-  border-radius: 12px;
-  padding: 18px 22px;
-  width: 300px;
+  background: var(--card);
+  border: 1px solid var(--border-block);
+  border-radius: 16px;
+  padding: 20px 22px;
   text-align: left;
+  box-shadow:
+    inset 0 1px 0 rgba(0, 229, 255, 0.14),
+    0 14px 34px rgba(0, 0, 0, 0.48);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.skill-box:hover {
+  border-color: rgba(0, 229, 255, 0.44);
+  box-shadow:
+    inset 0 1px 0 rgba(0, 229, 255, 0.24),
+    0 18px 40px rgba(0, 229, 255, 0.1);
+}
+
+.skill-box h3 {
+  margin: 0 0 12px;
+  font-size: 1.12rem;
+  color: #fff;
+}
+
+.skill-box ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-box li {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(0, 229, 255, 0.16);
+  color: rgba(226, 232, 240, 0.9);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+@media (max-width: 768px) {
+  .skills-stage {
+    height: 380px;
+  }
+
+  .skill-circle {
+    width: 82px;
+    height: 82px;
+  }
+
+  .skill-circle img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .skill-circle span {
+    font-size: 10px;
+  }
 }

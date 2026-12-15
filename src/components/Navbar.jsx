@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion as Motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const links = [
@@ -28,9 +28,9 @@ export default function Navbar() {
           justifyContent: "space-between",
           alignItems: "center",
           padding: "0.8rem 2rem",
-          borderBottom: "1px solid rgba(255,255,255,0.1)",
-          background: "rgba(0,0,0,0.6)",
-          backdropFilter: "blur(10px)",
+          borderBottom: "1px solid rgba(0, 229, 255, 0.16)",
+          background: "rgba(5, 7, 14, 0.82)",
+          backdropFilter: "blur(12px)",
           position: "sticky",
           top: 0,
           zIndex: 1000,
@@ -38,7 +38,7 @@ export default function Navbar() {
       >
         {/* --- Left Logo + Name --- */}
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <motion.div
+          <Motion.div
             className="logo"
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
@@ -50,11 +50,13 @@ export default function Navbar() {
             }}
           >
             <img src="/ns-logo.png" alt="NS Logo" style={{ width: 40, height: 40, borderRadius: "50%" }} />
-          </motion.div>
+          </Motion.div>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <h1 style={{ margin: 0, fontSize: 14 }}>Nitish Singh</h1>
-            <div style={{ fontSize: 12, color: "var(--muted)" }}>
-              Full Stack Developer - MERN
+            <h1 style={{ margin: 0, fontSize: 15, fontFamily: "var(--font-display)", letterSpacing: "0.04em" }}>
+              Nitish Singh
+            </h1>
+            <div style={{ fontSize: 11, color: "var(--accent)", fontFamily: "var(--font-mono)", letterSpacing: "0.03em" }}>
+              Web3 • Full Stack Developer
             </div>
           </div>
         </div>
@@ -81,13 +83,15 @@ export default function Navbar() {
               style={{
                 position: "relative",
                 fontSize: "0.95rem",
+                fontFamily: "var(--font-display)",
                 textDecoration: "none",
                 color: "white",
-                fontWeight: 500,
+                fontWeight: 600,
+                letterSpacing: "0.03em",
               }}
             >
               {({ isActive }) => (
-                <motion.div
+                <Motion.div
                   whileHover={{
                     scale: 1.1,
                     color: "var(--accent)",
@@ -100,16 +104,16 @@ export default function Navbar() {
                     alignItems: "center",
                   }}
                 >
-                  <motion.span
+                  <Motion.span
                     animate={{
                       color: isActive ? "var(--accent)" : "white",
                     }}
                     transition={{ duration: 0.3 }}
                   >
                     {l.label}
-                  </motion.span>
+                  </Motion.span>
                   {isActive && (
-                    <motion.div
+                    <Motion.div
                       layoutId="underline"
                       className="underline"
                       initial={{ opacity: 0, y: 5 }}
@@ -125,7 +129,7 @@ export default function Navbar() {
                       }}
                     />
                   )}
-                </motion.div>
+                </Motion.div>
               )}
             </NavLink>
           ))}
@@ -150,7 +154,7 @@ export default function Navbar() {
       {/* --- Mobile Navigation Menu (Sidebar Drawer) --- */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, x: "100%" }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: "100%" }}
@@ -161,15 +165,15 @@ export default function Navbar() {
               right: 0,
               width: "260px",
               height: "100vh",
-              background: "rgba(15, 17, 20, 0.95)",
-              backdropFilter: "blur(15px)",
+              background: "rgba(7, 11, 22, 0.96)",
+              backdropFilter: "blur(16px)",
               padding: "6rem 2rem 2rem",
               display: "flex",
               flexDirection: "column",
               alignItems: "flex-start",
               gap: "1.8rem",
               zIndex: 999,
-              borderLeft: "1px solid rgba(255,255,255,0.1)",
+              borderLeft: "1px solid rgba(0, 229, 255, 0.2)",
               boxShadow: "-10px 0 30px rgba(0,0,0,0.8)",
             }}
           >
@@ -192,7 +196,7 @@ export default function Navbar() {
                 {l.label}
               </NavLink>
             ))}
-          </motion.div>
+          </Motion.div>
         )}
       </AnimatePresence>
 

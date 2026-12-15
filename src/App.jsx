@@ -28,7 +28,7 @@ export default function App() {
         </Routes>
       </main>
       <footer className="footer">
-        © {new Date().getFullYear()} Nitish Singh React
+        © {new Date().getFullYear()} Nitish Singh // Web3 &amp; Full Stack Portfolio
       </footer>
     </div>
   )

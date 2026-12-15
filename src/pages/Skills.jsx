@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import "./Skills.css";
 
 const SKILLS = [
@@ -18,32 +18,46 @@ const SKILLS = [
   { name: "Git", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
   { name: "Solidity", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/solidity/solidity-original.svg" },
   { name: "Ethereum", logo: "https://cdn.jsdelivr.net/gh/atomiclabs/cryptocurrency-icons@1a63530be6e374711a8554f31b17e4cb92c25fa5/svg/color/eth.svg" },
-  { name: "Bitcoin", logo: "https://cdn.jsdelivr.net/gh/atomiclabs/cryptocurrency-icons@1a63530be6e374711a8554f31b17e4cb92c25fa5/svg/color/btc.svg" }
+  { name: "Bitcoin", logo: "https://cdn.jsdelivr.net/gh/atomiclabs/cryptocurrency-icons@1a63530be6e374711a8554f31b17e4cb92c25fa5/svg/color/btc.svg" },
 ];
 
-const ROWS = [
-  [
-    { title: "Programming Languages", items: ["TypeScript", "JavaScript", "Python", "Java"] },
-    { title: "Web Technologies", items: ["TypeScript", "React", "HTML", "CSS"] },
-    { title: "Databases & Tools", items: ["MongoDB", "SQL", "MySQL", "Git"] },
-    { title: "Frameworks & Libraries", items: ["NodeJs", "Express.js"] },
-  ],
-  [
-    {
-      title: "Core Concepts",
-      items: [
-        "Data Structures & Algorithms",
-        "Full Stack Developer - MERN",
-        "Blockchain Developer",
-        "Smart Contracts",
-        "Web3",
-      ],
-    },
-    {
-      title: "Soft Skills",
-      items: ["Teamwork", "Problem Solving", "Creativity", "Adaptability", "Communication"],
-    },
-  ],
+const SKILL_BLOCKS = [
+  {
+    code: "BLK #01",
+    tag: "WEB3 & BLOCKCHAIN",
+    title: "Blockchain & DApps",
+    items: ["Solidity", "Hardhat", "Ethers.js v6", "Smart Contracts", "IPFS / Pinata", "MetaMask", "Sepolia Testnet"],
+  },
+  {
+    code: "BLK #02",
+    tag: "LANGUAGES",
+    title: "Programming Languages",
+    items: ["TypeScript", "JavaScript", "Solidity", "Python", "Java"],
+  },
+  {
+    code: "BLK #03",
+    tag: "FRONTEND",
+    title: "Web Technologies",
+    items: ["React", "Next.js", "Tailwind CSS", "HTML5", "CSS3"],
+  },
+  {
+    code: "BLK #04",
+    tag: "BACKEND",
+    title: "Frameworks & APIs",
+    items: ["Node.js", "Express.js", "FastAPI", "REST APIs", "WebRTC"],
+  },
+  {
+    code: "BLK #05",
+    tag: "STORAGE",
+    title: "Databases & Tooling",
+    items: ["MongoDB", "Supabase (SQL)", "MySQL", "Git & GitHub", "Vite"],
+  },
+  {
+    code: "BLK #06",
+    tag: "ENGINEERING",
+    title: "Core & Soft Skills",
+    items: ["Data Structures & Algorithms", "MERN Architecture", "System Design", "Problem Solving", "Teamwork"],
+  },
 ];
 
 export default function Skills() {
@@ -60,15 +74,17 @@ export default function Skills() {
       placed.some((p) => {
         const dx = p.x - x;
         const dy = p.y - y;
-        return Math.sqrt(dx * dx + dy * dy) < p.size / 2 + size / 2 + 40;
+        return Math.sqrt(dx * dx + dy * dy) < p.size / 2 + size / 2 + 28;
       });
 
     circles.forEach((circle) => {
       const size = circle.offsetWidth;
-      let x, y, tries = 0;
+      let x;
+      let y;
+      let tries = 0;
       do {
-        x = Math.random() * (rect.width - size - 20);
-        y = Math.random() * (rect.height - size - 20);
+        x = Math.random() * Math.max(20, rect.width - size - 20);
+        y = Math.random() * Math.max(20, rect.height - size - 20);
         tries++;
       } while (isOverlapping(x, y, size) && tries < 150);
 
@@ -76,8 +92,8 @@ export default function Skills() {
       circle.style.left = `${x}px`;
       circle.style.top = `${y}px`;
 
-      const dx = (Math.random() - 0.5) * 100;
-      const dy = (Math.random() - 0.5) * 100;
+      const dx = (Math.random() - 0.5) * 90;
+      const dy = (Math.random() - 0.5) * 90;
       circle.animate(
         [{ transform: "translate(0, 0)" }, { transform: `translate(${dx}px, ${dy}px)` }],
         {
@@ -93,121 +109,92 @@ export default function Skills() {
   return (
     <section className="skills-container" id="skills">
       {/* Header */}
-      <motion.div
+      <Motion.div
         className="skills-header"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
+        transition={{ duration: 0.7 }}
       >
-        <h2 className="text-5xl text-cyan-400 font-semibold mb-3">My Skills</h2>
-        <div className="w-28 h-[2px] bg-cyan-400 mx-auto mb-6"></div>
-        <p className="text-gray-400 text-lg max-w-xl mx-auto">
-          ✨ Technical expertise blended with creativity — explore my core competencies below.
+        <span className="web3-badge">
+          <span className="web3-pulse-dot" />
+          PROTOCOL &amp; TECH STACK MATRIX
+        </span>
+        <h2>
+          Technical <span>Skill Blocks</span>
+        </h2>
+        <div className="skills-underline" />
+        <p>
+          Web3 smart contracts, decentralized protocols, and full-stack engineering tools powering my builds.
         </p>
-      </motion.div>
+      </Motion.div>
 
-      {/* Floating Orbs with page-load + hover highlight animation */}
-      <motion.div
-        className="skills-stage relative mx-auto mb-20"
+      {/* Floating Orbs Stage */}
+      <Motion.div
+        className="skills-stage"
         ref={stageRef}
-        initial={{ opacity: 0, scale: 0.9 }}
+        initial={{ opacity: 0, scale: 0.95 }}
         whileInView={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1.2, ease: "easeOut" }}
-        style={{
-          width: "100%",
-          height: "550px",
-          borderRadius: "25px",
-          background: "radial-gradient(circle at 50% 50%, #0a0a0a, #101010)",
-          overflow: "hidden",
-          boxShadow: "inset 0 0 60px rgba(0,255,255,0.07)",
-          position: "relative",
-        }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
       >
         {SKILLS.map((s, i) => (
-          <motion.div
+          <Motion.div
             key={s.name}
             className="skill-circle"
             initial={{ opacity: 0, scale: 0 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: i * 0.08, duration: 0.6, ease: "easeOut" }}
+            transition={{ delay: i * 0.05, duration: 0.5, ease: "easeOut" }}
             whileHover={{
-              scale: 1.3,
-              boxShadow: "0 0 35px 10px rgba(0,255,255,0.6)",
-              background: "rgba(0,255,255,0.12)",
-            }}
-            style={{
-              width: "110px",
-              height: "110px",
-              borderRadius: "50%",
-              position: "absolute",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              alignItems: "center",
-              background: "rgba(0,255,255,0.06)",
-              border: "1px solid rgba(0,255,255,0.25)",
-              backdropFilter: "blur(8px)",
-              cursor: "pointer",
-              transition: "box-shadow 0.4s ease, background 0.4s ease",
+              scale: 1.24,
+              boxShadow: "0 0 32px 6px rgba(0, 229, 255, 0.42)",
+              background: "rgba(0, 229, 255, 0.14)",
             }}
           >
-            <motion.img
+            <Motion.img
               src={s.logo}
               alt={s.name}
-              style={{
-                width: "50px",
-                height: "50px",
-                objectFit: "contain",
-                filter: "drop-shadow(0 0 8px rgba(0,255,255,0.4)) brightness(1.2)",
-                marginBottom: "5px",
-              }}
               whileHover={{
-                filter: "drop-shadow(0 0 12px rgba(0,255,255,0.9)) brightness(1.6)",
+                filter: "drop-shadow(0 0 12px rgba(0, 229, 255, 0.9)) brightness(1.4)",
                 rotate: [0, 6, -6, 0],
-                transition: { duration: 0.5 },
+                transition: { duration: 0.45 },
               }}
             />
-            <span
-              style={{
-                color: "rgba(180,255,255,0.9)",
-                fontSize: "13px",
-                fontWeight: 500,
-                letterSpacing: "0.3px",
-              }}
-            >
-              {s.name}
-            </span>
-          </motion.div>
+            <span>{s.name}</span>
+          </Motion.div>
         ))}
-      </motion.div>
+      </Motion.div>
 
-      {/* Skills Table (Text Section) */}
+      {/* Web3 Skill Blocks Grid */}
       <div className="skills-table">
-        {ROWS.map((row, rowIndex) => (
-          <div key={rowIndex} className="skills-row">
-            {row.map((col, colIndex) => (
-              <motion.div
-                key={col.title}
-                className="skill-box"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                whileHover={{ scale: 1.05 }}
-                transition={{
-                  duration: 0.6,
-                  delay: (rowIndex + colIndex) * 0.1,
-                }}
-              >
-                <h3>{col.title}</h3>
-                <ul>
-                  {col.items.map((item, i) => (
-                    <motion.li key={i} whileHover={{ x: 6, color: "#00ffc8" }}>
-                      {item}
-                    </motion.li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
-          </div>
+        {SKILL_BLOCKS.map((block, index) => (
+          <Motion.div
+            key={block.code}
+            className="skill-box"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            whileHover={{ y: -5 }}
+            transition={{ duration: 0.45, delay: index * 0.07 }}
+          >
+            <div className="web3-block-header">
+              <span className="web3-block-id">{block.code}</span>
+              <span className="web3-badge">{block.tag}</span>
+            </div>
+            <h3>{block.title}</h3>
+            <ul>
+              {block.items.map((item) => (
+                <Motion.li
+                  key={item}
+                  whileHover={{
+                    borderColor: "var(--accent)",
+                    color: "var(--accent-3)",
+                  }}
+                >
+                  {item}
+                </Motion.li>
+              ))}
+            </ul>
+          </Motion.div>
         ))}
       </div>
     </section>

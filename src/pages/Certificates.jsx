@@ -1,7 +1,6 @@
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion as Motion, AnimatePresence } from "framer-motion";
 
-// ✅ Certificates data (added URLs for View button)
 const CERTS = {
   tech: [
     {
@@ -21,18 +20,18 @@ const CERTS = {
     },
     {
       title: "Web Development",
-      org: "Intersala",
+      org: "Internshala",
       date: "2024",
       img: "/certs/Web Development.jpg",
       link: "/certs/Web Development.jpg",
     },
     {
       title: "Programming in Python with AI",
-      org: "Intersala",
+      org: "Internshala",
       date: "2024",
       img: "/certs/WhatsApp Image 2025-11-11 at 00.23.48_72551b54.jpg",
       link: "/certs/WhatsApp Image 2025-11-11 at 00.23.48_72551b54.jpg",
-    }
+    },
   ],
   other: [
     {
@@ -50,34 +49,48 @@ export default function Certificates() {
   const [selectedCert, setSelectedCert] = useState(null);
 
   return (
-    <section className="container" style={{ padding: "40px 0" }}>
-      <div className="card" style={{ background: "#111", borderRadius: 12, padding: 24 }}>
-        <h2 style={{ fontSize: "1.8rem", color: "#fff", marginBottom: 4 }}>Certificates 🏅</h2>
-        <p className="lead" style={{ color: "#aaa" }}>
-          Explore my certifications — technical & others.
+    <section className="container" style={{ padding: "40px 20px 60px" }}>
+      <div className="web3-block" style={{ padding: "28px" }}>
+        <div className="web3-block-header">
+          <span className="web3-block-id">0x01 // VERIFIED CREDENTIALS</span>
+          <span className="web3-badge">CERTIFICATES</span>
+        </div>
+
+        <h2 style={{ fontSize: "2rem", color: "#fff", margin: "0 0 6px" }}>
+          Certificates <span style={{ color: "var(--accent)" }}>Vault</span> 🏅
+        </h2>
+        <p style={{ color: "var(--muted)", margin: 0 }}>
+          Explore my technical and blockchain certifications.
         </p>
 
         {/* Tabs */}
-        <div style={{ display: "flex", gap: 10, marginTop: 16 }}>
-          {["tech", "other"].map((t) => (
-            <button
-              key={t}
-              onClick={() => setTab(t)}
-              className={tab === t ? "tab active" : "tab"}
-              style={{
-                padding: "8px 18px",
-                borderRadius: 8,
-                border: "none",
-                cursor: "pointer",
-                background: tab === t ? "#007bff" : "#333",
-                color: "#fff",
-                fontWeight: 500,
-                transition: "0.3s",
-              }}
-            >
-              {t === "tech" ? "Tech" : "Others"}
-            </button>
-          ))}
+        <div style={{ display: "flex", gap: 10, marginTop: 20 }}>
+          {["tech", "other"].map((t) => {
+            const active = tab === t;
+            return (
+              <button
+                key={t}
+                type="button"
+                onClick={() => setTab(t)}
+                style={{
+                  padding: "8px 18px",
+                  borderRadius: 10,
+                  border: active ? "1px solid var(--accent)" : "1px solid rgba(0, 229, 255, 0.16)",
+                  cursor: "pointer",
+                  background: active
+                    ? "linear-gradient(90deg, rgba(0, 229, 255, 0.2), rgba(124, 58, 237, 0.24))"
+                    : "rgba(10, 15, 29, 0.7)",
+                  color: active ? "#fff" : "var(--muted)",
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "0.82rem",
+                  fontWeight: 600,
+                  transition: "0.25s",
+                }}
+              >
+                {t === "tech" ? "TECH_BLOCKS" : "WEB3 & OTHERS"}
+              </button>
+            );
+          })}
         </div>
 
         {/* Certificates Grid */}
@@ -92,35 +105,40 @@ export default function Certificates() {
         >
           <AnimatePresence mode="wait">
             {CERTS[tab].map((c, idx) => (
-              <motion.div
+              <Motion.div
                 key={c.title}
-                className="cert card"
+                className="cert web3-block"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.4, delay: idx * 0.1 }}
-                whileHover={{
-                  scale: 1.03,
-                  boxShadow: "0 0 15px rgba(0, 123, 255, 0.4)",
-                }}
+                transition={{ duration: 0.35, delay: idx * 0.08 }}
+                whileHover={{ y: -4 }}
                 style={{
-                  background: "#1a1a1a",
-                  borderRadius: 12,
-                  padding: 16,
+                  padding: 18,
                   color: "#fff",
+                  display: "flex",
+                  flexDirection: "column",
                 }}
               >
-                <div style={{
-                  width: "100%",
-                  height: 160,
-                  borderRadius: 10,
-                  overflow: "hidden",
-                  marginBottom: 12,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  backgroundColor: "#111"
-                }}>
+                <div className="web3-block-header" style={{ paddingBottom: 8, marginBottom: 12 }}>
+                  <span className="web3-block-id">CERT #{String(idx + 1).padStart(2, "0")}</span>
+                  <span className="mono" style={{ fontSize: "0.72rem", color: "var(--muted)" }}>{c.date}</span>
+                </div>
+
+                <div
+                  style={{
+                    width: "100%",
+                    height: 165,
+                    borderRadius: 10,
+                    overflow: "hidden",
+                    marginBottom: 12,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    backgroundColor: "#060a14",
+                    border: "1px solid rgba(0, 229, 255, 0.14)",
+                  }}
+                >
                   <img
                     src={c.img}
                     alt={c.title}
@@ -132,28 +150,23 @@ export default function Certificates() {
                     }}
                   />
                 </div>
-                <strong style={{ fontSize: 16 }}>{c.title}</strong>
-                <div className="muted" style={{ fontSize: 13, color: "#bbb" }}>
+
+                <strong style={{ fontSize: 16, fontFamily: "var(--font-display)" }}>{c.title}</strong>
+                <div className="mono" style={{ fontSize: 12, color: "var(--muted)", marginTop: 4, flex: 1 }}>
                   {c.org} • {c.date}
                 </div>
 
-                <div style={{ marginTop: 12 }}>
+                <div style={{ marginTop: 14 }}>
                   <button
-                    className="btn"
+                    type="button"
+                    className="web3-btn-primary"
                     onClick={() => setSelectedCert(c)}
-                    style={{
-                      background: "#007bff",
-                      border: "none",
-                      color: "white",
-                      borderRadius: 6,
-                      padding: "6px 14px",
-                      cursor: "pointer",
-                    }}
+                    style={{ padding: "8px 16px", fontSize: "0.85rem" }}
                   >
-                    View
+                    Inspect Block
                   </button>
                 </div>
-              </motion.div>
+              </Motion.div>
             ))}
           </AnimatePresence>
         </div>
@@ -162,7 +175,7 @@ export default function Certificates() {
       {/* Modal Preview */}
       <AnimatePresence>
         {selectedCert && (
-          <motion.div
+          <Motion.div
             className="modal"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -173,7 +186,8 @@ export default function Certificates() {
               left: 0,
               right: 0,
               bottom: 0,
-              background: "rgba(0,0,0,0.8)",
+              background: "rgba(3, 6, 14, 0.85)",
+              backdropFilter: "blur(6px)",
               display: "flex",
               justifyContent: "center",
               alignItems: "center",
@@ -181,21 +195,22 @@ export default function Certificates() {
             }}
             onClick={() => setSelectedCert(null)}
           >
-            <motion.img
+            <Motion.img
               src={selectedCert.img}
               alt={selectedCert.title}
-              initial={{ scale: 0.8, rotate: selectedCert.rotate ? -90 : 0 }}
+              initial={{ scale: 0.85, rotate: selectedCert.rotate ? -90 : 0 }}
               animate={{ scale: 1, rotate: selectedCert.rotate ? -90 : 0 }}
-              exit={{ scale: 0.8, rotate: selectedCert.rotate ? -90 : 0 }}
+              exit={{ scale: 0.85, rotate: selectedCert.rotate ? -90 : 0 }}
               style={{
                 maxWidth: "90%",
                 maxHeight: "85%",
-                borderRadius: 10,
-                boxShadow: "0 0 25px rgba(255,255,255,0.2)",
+                borderRadius: 12,
+                border: "1px solid var(--accent)",
+                boxShadow: "0 0 30px rgba(0, 229, 255, 0.25)",
               }}
               onClick={(e) => e.stopPropagation()}
             />
-          </motion.div>
+          </Motion.div>
         )}
       </AnimatePresence>
     </section>
