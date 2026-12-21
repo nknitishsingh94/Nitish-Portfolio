@@ -1,77 +1,100 @@
 import React, { useState } from "react";
 import { motion as Motion, AnimatePresence } from "framer-motion";
 
-const CERTS = {
-  tech: [
-    {
-      title: "Data Structure & Algorithm (Intermediate)",
-      org: "TrainX",
-      date: "Dec 2025",
-      img: "/certs/TrainX_DSA.png?v=2",
-      link: "/certs/TrainX_DSA.png?v=2",
-      rotate: true,
-    },
-    {
-      title: "MERN Stack Training (45 Days)",
-      org: "Techpile Technology",
-      date: "Aug 2025",
-      img: "/certs/MERN.jpg",
-      link: "/certs/MERN.jpg",
-    },
-    {
-      title: "Web Development",
-      org: "Internshala",
-      date: "2024",
-      img: "/certs/Web Development.jpg",
-      link: "/certs/Web Development.jpg",
-    },
-    {
-      title: "Programming in Python with AI",
-      org: "Internshala",
-      date: "2024",
-      img: "/certs/WhatsApp Image 2025-11-11 at 00.23.48_72551b54.jpg",
-      link: "/certs/WhatsApp Image 2025-11-11 at 00.23.48_72551b54.jpg",
-    },
-  ],
-  other: [
-    {
-      title: "BlockChain",
-      org: "Youtube Tutorials",
-      date: "2025",
-      img: "/certs/cert3.svg",
-      link: "/certs/cert3.svg",
-    },
-  ],
-};
+const ALL_CERTS = [
+  {
+    title: "Blockchain & Web3",
+    org: "Tutedude",
+    date: "Dec 2026",
+    certId: "TD-NITI-WB-2144",
+    category: "web3",
+    img: "/certs/Web3.png",
+    link: "/certs/Web3.png",
+  },
+  {
+    title: "System Design",
+    org: "Tutedude",
+    date: "Dec 2026",
+    certId: "TD-NITI-SD-1826",
+    category: "web3",
+    img: "/certs/system_design.png",
+    link: "/certs/system_design.png",
+  },
+  {
+    title: "Data Structure & Algorithm (Intermediate)",
+    org: "TrainX",
+    date: "Dec 2025",
+    category: "core",
+    img: "/certs/TrainX_DSA.png?v=2",
+    link: "/certs/TrainX_DSA.png?v=2",
+    rotate: true,
+  },
+  {
+    title: "MERN Stack Training (45 Days)",
+    org: "Techpile Technology",
+    date: "Aug 2025",
+    category: "core",
+    img: "/certs/MERN.jpg",
+    link: "/certs/MERN.jpg",
+  },
+  {
+    title: "Web Development",
+    org: "Internshala",
+    date: "2024",
+    category: "core",
+    img: "/certs/Web Development.jpg",
+    link: "/certs/Web Development.jpg",
+  },
+  {
+    title: "Programming in Python with AI",
+    org: "Internshala",
+    date: "2024",
+    category: "core",
+    img: "/certs/WhatsApp Image 2025-11-11 at 00.23.48_72551b54.jpg",
+    link: "/certs/WhatsApp Image 2025-11-11 at 00.23.48_72551b54.jpg",
+  },
+];
+
+const TABS = [
+  { id: "all", label: "ALL_BLOCKS" },
+  { id: "web3", label: "WEB3 & SYSTEM DESIGN" },
+  { id: "core", label: "FULL STACK & DSA" },
+];
 
 export default function Certificates() {
-  const [tab, setTab] = useState("tech");
+  const [tab, setTab] = useState("all");
   const [selectedCert, setSelectedCert] = useState(null);
+
+  const visibleCerts =
+    tab === "all" ? ALL_CERTS : ALL_CERTS.filter((cert) => cert.category === tab);
 
   return (
     <section className="container" style={{ padding: "40px 20px 60px" }}>
       <div className="web3-block" style={{ padding: "28px" }}>
         <div className="web3-block-header">
           <span className="web3-block-id">0x01 // VERIFIED CREDENTIALS</span>
-          <span className="web3-badge">CERTIFICATES</span>
+          <span className="web3-badge web3-badge--emerald">
+            <span className="web3-pulse-dot" />
+            {ALL_CERTS.length} CERTIFICATES
+          </span>
         </div>
 
         <h2 style={{ fontSize: "2rem", color: "#fff", margin: "0 0 6px" }}>
           Certificates <span style={{ color: "var(--accent)" }}>Vault</span> 🏅
         </h2>
         <p style={{ color: "var(--muted)", margin: 0 }}>
-          Explore my technical and blockchain certifications.
+          Explore my verified Web3, System Design, DSA, and Full Stack certifications.
         </p>
 
         {/* Tabs */}
-        <div style={{ display: "flex", gap: 10, marginTop: 20 }}>
-          {["tech", "other"].map((t) => {
-            const active = tab === t;
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 20 }}>
+          {TABS.map((t) => {
+            const active = tab === t.id;
             return (
               <button
-                key={t}
+                key={t.id}
                 type="button"
-                onClick={() => setTab(t)}
+                onClick={() => setTab(t.id)}
                 style={{
                   padding: "8px 18px",
                   borderRadius: 10,
@@ -87,7 +110,7 @@ export default function Certificates() {
                   transition: "0.25s",
                 }}
               >
-                {t === "tech" ? "TECH_BLOCKS" : "WEB3 & OTHERS"}
+                {t.label}
               </button>
             );
           })}
@@ -99,19 +122,19 @@ export default function Certificates() {
           style={{
             marginTop: 28,
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
             gap: 20,
           }}
         >
           <AnimatePresence mode="wait">
-            {CERTS[tab].map((c, idx) => (
+            {visibleCerts.map((c, idx) => (
               <Motion.div
                 key={c.title}
                 className="cert web3-block"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.35, delay: idx * 0.08 }}
+                transition={{ duration: 0.35, delay: idx * 0.06 }}
                 whileHover={{ y: -4 }}
                 style={{
                   padding: 18,
@@ -128,7 +151,7 @@ export default function Certificates() {
                 <div
                   style={{
                     width: "100%",
-                    height: 165,
+                    height: 175,
                     borderRadius: 10,
                     overflow: "hidden",
                     marginBottom: 12,
@@ -137,7 +160,9 @@ export default function Certificates() {
                     justifyContent: "center",
                     backgroundColor: "#060a14",
                     border: "1px solid rgba(0, 229, 255, 0.14)",
+                    cursor: "pointer",
                   }}
+                  onClick={() => setSelectedCert(c)}
                 >
                   <img
                     src={c.img}
@@ -152,11 +177,16 @@ export default function Certificates() {
                 </div>
 
                 <strong style={{ fontSize: 16, fontFamily: "var(--font-display)" }}>{c.title}</strong>
-                <div className="mono" style={{ fontSize: 12, color: "var(--muted)", marginTop: 4, flex: 1 }}>
+                <div className="mono" style={{ fontSize: 12, color: "var(--muted)", marginTop: 4 }}>
                   {c.org} • {c.date}
                 </div>
+                {c.certId && (
+                  <div className="mono" style={{ fontSize: 11, color: "var(--accent)", marginTop: 4 }}>
+                    ID: {c.certId}
+                  </div>
+                )}
 
-                <div style={{ marginTop: 14 }}>
+                <div style={{ marginTop: 14, flex: 1, display: "flex", alignItems: "flex-end" }}>
                   <button
                     type="button"
                     className="web3-btn-primary"

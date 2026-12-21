@@ -25,8 +25,8 @@ const SKILL_BLOCKS = [
   {
     code: "BLK #01",
     tag: "WEB3 & BLOCKCHAIN",
-    title: "Blockchain & DApps",
-    items: ["Solidity", "Hardhat", "Ethers.js v6", "Smart Contracts", "IPFS / Pinata", "MetaMask", "Sepolia Testnet"],
+    title: "Blockchain & Web3",
+    items: ["Web3", "Solidity", "Hardhat", "Ethers.js v6", "Smart Contracts", "IPFS / Pinata", "MetaMask", "Sepolia Testnet"],
   },
   {
     code: "BLK #02",
@@ -54,9 +54,9 @@ const SKILL_BLOCKS = [
   },
   {
     code: "BLK #06",
-    tag: "ENGINEERING",
-    title: "Core & Soft Skills",
-    items: ["Data Structures & Algorithms", "MERN Architecture", "System Design", "Problem Solving", "Teamwork"],
+    tag: "SYSTEM DESIGN & CORE",
+    title: "System Design & Core",
+    items: ["System Design", "Data Structures & Algorithms", "MERN Architecture", "OOP & DBMS", "Problem Solving", "Teamwork"],
   },
 ];
 

@@ -108,6 +108,36 @@ export default function Resume() {
           </h4>
           <ul style={{ listStyle: "none", padding: 0, margin: 0, lineHeight: 1.9 }}>
             <li>
+              ⛓️ <strong>Completed Blockchain &amp; Web3 Course</strong> — Tutedude{" "}
+              <span className="mono" style={{ color: "var(--muted)", fontSize: 12 }}>
+                (10 Dec 2026 • ID: TD-NITI-WB-2144)
+              </span>
+              <a
+                href="/certs/Web3.png"
+                target="_blank"
+                rel="noreferrer"
+                className="mono"
+                style={{ color: "var(--accent)", textDecoration: "none", marginLeft: 6, fontSize: 13 }}
+              >
+                [View Certificate ↗]
+              </a>
+            </li>
+            <li style={{ marginTop: 8 }}>
+              🧩 <strong>Completed System Design Course</strong> — Tutedude{" "}
+              <span className="mono" style={{ color: "var(--muted)", fontSize: 12 }}>
+                (12 Dec 2026 • ID: TD-NITI-SD-1826)
+              </span>
+              <a
+                href="/certs/system_design.png"
+                target="_blank"
+                rel="noreferrer"
+                className="mono"
+                style={{ color: "var(--accent)", textDecoration: "none", marginLeft: 6, fontSize: 13 }}
+              >
+                [View Certificate ↗]
+              </a>
+            </li>
+            <li style={{ marginTop: 8 }}>
               ✨ <strong>Completed MERN</strong> — TECHPILE Technology Pvt. Ltd
             </li>
             <li style={{ marginTop: 8 }}>
@@ -171,23 +201,23 @@ export default function Resume() {
             </li>
             <li style={{ marginTop: 10 }}>
               <strong>Full Stack Developer Intern</strong> — The Getnow Company (Remote) <br />
-              <span className="mono" style={{ color: "var(--muted)", fontSize: 12 }}>March 2024 – Completed</span>
+              <span className="mono" style={{ color: "var(--muted)", fontSize: 12 }}>6 Months • Completed</span>
             </li>
             <li style={{ marginTop: 10 }}>
               <strong>Blockchain Development Trainee</strong> — Chroma Campus, Delhi <br />
-              <span className="mono" style={{ color: "var(--muted)", fontSize: 12 }}>Completed</span>
+              <span className="mono" style={{ color: "var(--muted)", fontSize: 12 }}>4 Months • Completed</span>
             </li>
             <li style={{ marginTop: 10 }}>
               <strong>Blockchain &amp; Web3 Trainee</strong> — Online Platform - Tutedude <br />
-              <span className="mono" style={{ color: "var(--muted)", fontSize: 12 }}>Completed</span>
+              <span className="mono" style={{ color: "var(--muted)", fontSize: 12 }}>Completed (10 Dec 2026 • TD-NITI-WB-2144)</span>
             </li>
             <li style={{ marginTop: 10 }}>
               <strong>System Design Trainee</strong> — Online Platform - Tutedude <br />
-              <span className="mono" style={{ color: "var(--muted)", fontSize: 12 }}>Completed</span>
+              <span className="mono" style={{ color: "var(--muted)", fontSize: 12 }}>Completed (12 Dec 2026 • TD-NITI-SD-1826)</span>
             </li>
             <li style={{ marginTop: 10 }}>
-              <strong>MERN Stack Development Intern (45 Days)</strong> — Techpile <br />
-              <span className="mono" style={{ color: "var(--muted)", fontSize: 12 }}>Completed</span>
+              <strong>MERN Stack Development Intern</strong> — Techpile Technology Pvt. Ltd <br />
+              <span className="mono" style={{ color: "var(--muted)", fontSize: 12 }}>2 Months • Completed</span>
             </li>
             <li style={{ marginTop: 10 }}>
               <strong>Web Development Intern</strong> — Internshala <br />
@@ -301,6 +331,8 @@ export default function Resume() {
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
               {[
+                "Web3",
+                "System Design",
                 "Solidity",
                 "Hardhat",
                 "Ethers.js v6",
