@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { motion as Motion } from 'framer-motion'
-import { Github, ExternalLink, Blocks } from 'lucide-react'
+import { Github, ExternalLink } from 'lucide-react'
 
 const PROJECTS = [
   {
@@ -168,16 +168,16 @@ export default function Projects() {
         }}
       >
         {[
-          { code: '0x01', label: 'Verified Blocks', value: `${PROJECTS.length} Live Builds` },
-          { code: '0x02', label: 'Web3 / Smart Contracts', value: `${web3Count} DApp (Sepolia + IPFS)` },
-          { code: '0x03', label: 'AI & Automation', value: `${aiCount} Intelligent Tools` },
-          { code: '0x04', label: 'Core Architecture', value: 'Solidity • MERN • Next.js' },
+          { label: 'Total Projects', value: `${PROJECTS.length} Live Builds` },
+          { label: 'Web3 / Smart Contracts', value: `${web3Count} DApp (Sepolia + IPFS)` },
+          { label: 'AI & Automation', value: `${aiCount} Intelligent Tools` },
+          { label: 'Core Architecture', value: 'Solidity • MERN • Next.js' },
         ].map((stat) => (
-          <div key={stat.code} className="web3-block" style={{ padding: '14px 16px' }}>
+          <div key={stat.label} className="web3-block" style={{ padding: '14px 16px' }}>
             <div className="mono" style={{ fontSize: '0.72rem', color: 'var(--accent)', marginBottom: '4px' }}>
-              {stat.code} // {stat.label}
+              {stat.label}
             </div>
-            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1rem', color: '#fff' }}>
+            <div className="metric-value" style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1rem' }}>
               {stat.value}
             </div>
           </div>
@@ -201,23 +201,7 @@ export default function Projects() {
               key={f.id}
               type="button"
               onClick={() => setActiveFilter(f.id)}
-              style={{
-                padding: '9px 18px',
-                borderRadius: '10px',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.82rem',
-                fontWeight: 600,
-                cursor: 'pointer',
-                border: isSelected
-                  ? '1px solid var(--accent)'
-                  : '1px solid rgba(0, 229, 255, 0.16)',
-                background: isSelected
-                  ? 'linear-gradient(90deg, rgba(0, 229, 255, 0.2), rgba(124, 58, 237, 0.25))'
-                  : 'rgba(10, 15, 29, 0.72)',
-                color: isSelected ? '#fff' : 'var(--muted)',
-                boxShadow: isSelected ? '0 0 18px rgba(0, 229, 255, 0.16)' : 'none',
-                transition: 'all 0.2s ease',
-              }}
+              className={`filter-tab-btn${isSelected ? ' is-active' : ''}`}
             >
               {f.label}
             </button>
@@ -248,12 +232,8 @@ export default function Projects() {
               flexDirection: 'column',
             }}
           >
-            {/* Web3 Block Metadata Header */}
-            <div className="web3-block-header">
-              <span className="web3-block-id">
-                <Blocks size={14} />
-                BLK #{String(idx + 1).padStart(2, '0')}
-              </span>
+            {/* Category Tag */}
+            <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '12px' }}>
               <span
                 className={
                   p.category === 'web3'

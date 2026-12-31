@@ -92,7 +92,7 @@ export default function Contact() {
     >
       <span className="web3-badge" style={{ marginBottom: "12px" }}>
         <span className="web3-pulse-dot" />
-        0x01 // DIRECT TRANSMISSION
+        GET IN TOUCH
       </span>
 
       <Motion.h1
@@ -185,7 +185,7 @@ export default function Contact() {
         }}
       >
         <div className="web3-block-header" style={{ marginBottom: "6px" }}>
-          <span className="web3-block-id">MSG_BLOCK // ENCRYPTED FORM</span>
+          <span className="web3-block-id">CONTACT FORM</span>
           <span className="web3-badge web3-badge--emerald">ONLINE</span>
         </div>
 

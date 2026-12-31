@@ -15,7 +15,7 @@ export default function Resume() {
         }}
       >
         <div className="web3-block-header">
-          <span className="web3-block-id">0x01 // VERIFIED RESUME</span>
+          <span className="web3-block-id">VERIFIED RESUME</span>
           <span className="web3-badge web3-badge--emerald">
             <span className="web3-pulse-dot" />
             B.TECH CSE (2022–2026)
@@ -100,7 +100,7 @@ export default function Resume() {
           style={{ marginTop: 26, padding: "20px 22px" }}
         >
           <div className="web3-block-header">
-            <span className="web3-block-id">BLK #01 // CREDENTIALS</span>
+            <span className="web3-block-id">CREDENTIALS</span>
             <span className="web3-badge">ACHIEVEMENTS</span>
           </div>
           <h4 style={{ fontSize: 20, color: "var(--accent)", margin: "0 0 12px" }}>
@@ -188,7 +188,7 @@ export default function Resume() {
           style={{ marginTop: 24, padding: "20px 22px" }}
         >
           <div className="web3-block-header">
-            <span className="web3-block-id">BLK #02 // WORK &amp; TRAINING</span>
+            <span className="web3-block-id">WORK &amp; TRAINING</span>
             <span className="web3-badge web3-badge--emerald">EXPERIENCE</span>
           </div>
           <h4 style={{ fontSize: 20, color: "var(--accent)", margin: "0 0 12px" }}>
@@ -239,7 +239,7 @@ export default function Resume() {
           style={{ marginTop: 24, padding: "20px 22px" }}
         >
           <div className="web3-block-header">
-            <span className="web3-block-id">BLK #03 // ACADEMICS</span>
+            <span className="web3-block-id">ACADEMICS</span>
             <span className="web3-badge">EDUCATION</span>
           </div>
           <h4 style={{ fontSize: 20, color: "var(--accent)", margin: "0 0 12px" }}>
@@ -271,7 +271,7 @@ export default function Resume() {
           style={{ marginTop: 24, padding: "20px 22px" }}
         >
           <div className="web3-block-header">
-            <span className="web3-block-id">BLK #04 // DEPLOYMENTS</span>
+            <span className="web3-block-id">DEPLOYMENTS</span>
             <span className="web3-badge web3-badge--violet">KEY PROJECTS</span>
           </div>
           <h4 style={{ fontSize: 20, color: "var(--accent)", margin: "0 0 12px" }}>
@@ -320,7 +320,7 @@ export default function Resume() {
           style={{ marginTop: 24, padding: "20px 22px" }}
         >
           <div className="web3-block-header">
-            <span className="web3-block-id">BLK #05 // CAPABILITIES</span>
+            <span className="web3-block-id">CAPABILITIES</span>
             <span className="web3-badge">SKILLS</span>
           </div>
           <h4 style={{ fontSize: 20, color: "var(--accent)", margin: "0 0 12px" }}>⚙️ Skills</h4>

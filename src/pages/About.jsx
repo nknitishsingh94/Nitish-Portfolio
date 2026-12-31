@@ -4,7 +4,6 @@ import { FaUniversity, FaSchool, FaGraduationCap } from "react-icons/fa";
 
 const EDUCATION = [
   {
-    code: "EDU #01",
     tag: "2022 – 2026",
     icon: <FaUniversity size={38} color="var(--accent)" />,
     title: "B.Tech in Computer Science Engineering",
@@ -12,7 +11,6 @@ const EDUCATION = [
     meta: "4th Year (Pursuing) | Current CGPA: 7.4",
   },
   {
-    code: "EDU #02",
     tag: "COMPLETED 2022",
     icon: <FaGraduationCap size={36} color="var(--accent)" />,
     title: "Higher Secondary Education (12th Grade)",
@@ -20,7 +18,6 @@ const EDUCATION = [
     meta: "UP Board | Percentage: 74%",
   },
   {
-    code: "EDU #03",
     tag: "COMPLETED 2020",
     icon: <FaSchool size={34} color="var(--accent)" />,
     title: "Secondary Education (10th Grade)",
@@ -59,7 +56,7 @@ const AboutMe = () => {
         }}
       >
         <div className="web3-block-header">
-          <span className="web3-block-id">0x00 // GENESIS PROFILE</span>
+          <span className="web3-block-id">PROFILE</span>
           <span className="web3-badge web3-badge--emerald">
             <span className="web3-pulse-dot" />
             WEB3 &amp; MERN DEVELOPER
@@ -144,7 +141,7 @@ const AboutMe = () => {
           >
             {EDUCATION.map((edu) => (
               <Motion.div
-                key={edu.code}
+                key={edu.title}
                 className="web3-block"
                 whileHover={{ y: -3 }}
                 transition={{ duration: 0.25 }}
@@ -152,8 +149,7 @@ const AboutMe = () => {
                   padding: "1.3rem 1.6rem",
                 }}
               >
-                <div className="web3-block-header" style={{ marginBottom: "12px", paddingBottom: "8px" }}>
-                  <span className="web3-block-id">{edu.code}</span>
+                <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "8px" }}>
                   <span className="web3-badge">{edu.tag}</span>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: "1.1rem", flexWrap: "wrap" }}>

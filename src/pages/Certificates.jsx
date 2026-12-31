@@ -56,7 +56,7 @@ const ALL_CERTS = [
 ];
 
 const TABS = [
-  { id: "all", label: "ALL_BLOCKS" },
+  { id: "all", label: "ALL" },
   { id: "web3", label: "WEB3 & SYSTEM DESIGN" },
   { id: "core", label: "FULL STACK & DSA" },
 ];
@@ -72,7 +72,7 @@ export default function Certificates() {
     <section className="container" style={{ padding: "40px 20px 60px" }}>
       <div className="web3-block" style={{ padding: "28px" }}>
         <div className="web3-block-header">
-          <span className="web3-block-id">0x01 // VERIFIED CREDENTIALS</span>
+          <span className="web3-block-id">VERIFIED CREDENTIALS</span>
           <span className="web3-badge web3-badge--emerald">
             <span className="web3-pulse-dot" />
             {ALL_CERTS.length} CERTIFICATES
@@ -95,20 +95,7 @@ export default function Certificates() {
                 key={t.id}
                 type="button"
                 onClick={() => setTab(t.id)}
-                style={{
-                  padding: "8px 18px",
-                  borderRadius: 10,
-                  border: active ? "1px solid var(--accent)" : "1px solid rgba(0, 229, 255, 0.16)",
-                  cursor: "pointer",
-                  background: active
-                    ? "linear-gradient(90deg, rgba(0, 229, 255, 0.2), rgba(124, 58, 237, 0.24))"
-                    : "rgba(10, 15, 29, 0.7)",
-                  color: active ? "#fff" : "var(--muted)",
-                  fontFamily: "var(--font-mono)",
-                  fontSize: "0.82rem",
-                  fontWeight: 600,
-                  transition: "0.25s",
-                }}
+                className={`filter-tab-btn${active ? " is-active" : ""}`}
               >
                 {t.label}
               </button>
@@ -143,8 +130,7 @@ export default function Certificates() {
                   flexDirection: "column",
                 }}
               >
-                <div className="web3-block-header" style={{ paddingBottom: 8, marginBottom: 12 }}>
-                  <span className="web3-block-id">CERT #{String(idx + 1).padStart(2, "0")}</span>
+                <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 10 }}>
                   <span className="mono" style={{ fontSize: "0.72rem", color: "var(--muted)" }}>{c.date}</span>
                 </div>
 
@@ -193,7 +179,7 @@ export default function Certificates() {
                     onClick={() => setSelectedCert(c)}
                     style={{ padding: "8px 16px", fontSize: "0.85rem" }}
                   >
-                    Inspect Block
+                    View Certificate
                   </button>
                 </div>
               </Motion.div>

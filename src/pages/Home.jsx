@@ -32,7 +32,7 @@ export default function Home() {
 
   const architectureBlocks = [
     {
-      id: 'BLK #01',
+      id: 'WEB3',
       tag: 'WEB3 & DAPPS',
       icon: <ShieldCheck size={18} color="var(--accent-3)" />,
       title: 'Decentralized Applications',
@@ -40,7 +40,7 @@ export default function Home() {
       pills: ['Solidity', 'Hardhat', 'Ethers.js', 'IPFS'],
     },
     {
-      id: 'BLK #02',
+      id: 'FULL STACK',
       tag: 'FULL STACK & AI',
       icon: <Layers size={18} color="var(--accent)" />,
       title: 'MERN & TypeScript Systems',
@@ -48,7 +48,7 @@ export default function Home() {
       pills: ['TypeScript', 'Next.js', 'React', 'Node.js'],
     },
     {
-      id: 'BLK #03',
+      id: 'FEATURED',
       tag: 'FEATURED DAPP',
       icon: <Cpu size={18} color="#c4b5fd" />,
       title: 'LOR — Letter of Recommendation DApp',
@@ -292,20 +292,17 @@ export default function Home() {
             }}
           >
             {[
-              { code: '0x01 // NODE', label: '📍 Location', value: 'Lakshminagar, Delhi' },
-              { code: '0x02 // STACK', label: '💼 Expertise', value: 'Web3, MERN & Problem Solving' },
-              { code: '0x03 // PING', label: '📧 Contact', value: 'nknitishsingh92@gmail.com' },
+              { label: '📍 Location', value: 'Lakshminagar, Delhi' },
+              { label: '💼 Expertise', value: 'Web3, MERN & Problem Solving' },
+              { label: '📧 Contact', value: 'nknitishsingh92@gmail.com' },
             ].map((info) => (
               <Motion.div
-                key={info.code}
+                key={info.label}
                 whileHover={{ y: -4 }}
                 transition={{ type: 'spring', stiffness: 250 }}
                 className="web3-block"
-                style={{ padding: '12px 14px', borderRadius: '12px' }}
+                style={{ padding: '14px 16px', borderRadius: '12px' }}
               >
-                <div className="mono" style={{ fontSize: '0.68rem', color: 'var(--accent)', marginBottom: '4px' }}>
-                  {info.code}
-                </div>
                 <strong style={{ fontSize: '0.92rem', display: 'block' }}>{info.label}</strong>
                 <p
                   style={{
@@ -407,7 +404,7 @@ export default function Home() {
         }}
       >
         <div className="mono" style={{ fontSize: '0.72rem', color: 'var(--accent)', marginBottom: '6px' }}>
-          0xFF // SOCIAL CHANNELS
+          SOCIAL CHANNELS
         </div>
         <h2 style={{ fontSize: '1.25rem', margin: '0 0 14px' }}>Connect On-Chain &amp; Social</h2>
         <div

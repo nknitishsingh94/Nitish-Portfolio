@@ -23,37 +23,31 @@ const SKILLS = [
 
 const SKILL_BLOCKS = [
   {
-    code: "BLK #01",
     tag: "WEB3 & BLOCKCHAIN",
     title: "Blockchain & Web3",
     items: ["Web3", "Solidity", "Hardhat", "Ethers.js v6", "Smart Contracts", "IPFS / Pinata", "MetaMask", "Sepolia Testnet"],
   },
   {
-    code: "BLK #02",
     tag: "LANGUAGES",
     title: "Programming Languages",
     items: ["TypeScript", "JavaScript", "Solidity", "Python", "Java"],
   },
   {
-    code: "BLK #03",
     tag: "FRONTEND",
     title: "Web Technologies",
     items: ["React", "Next.js", "Tailwind CSS", "HTML5", "CSS3"],
   },
   {
-    code: "BLK #04",
     tag: "BACKEND",
     title: "Frameworks & APIs",
     items: ["Node.js", "Express.js", "FastAPI", "REST APIs", "WebRTC"],
   },
   {
-    code: "BLK #05",
     tag: "STORAGE",
     title: "Databases & Tooling",
     items: ["MongoDB", "Supabase (SQL)", "MySQL", "Git & GitHub", "Vite"],
   },
   {
-    code: "BLK #06",
     tag: "SYSTEM DESIGN & CORE",
     title: "System Design & Core",
     items: ["System Design", "Data Structures & Algorithms", "MERN Architecture", "OOP & DBMS", "Problem Solving", "Teamwork"],
@@ -168,7 +162,7 @@ export default function Skills() {
       <div className="skills-table">
         {SKILL_BLOCKS.map((block, index) => (
           <Motion.div
-            key={block.code}
+            key={block.title}
             className="skill-box"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -176,11 +170,10 @@ export default function Skills() {
             whileHover={{ y: -5 }}
             transition={{ duration: 0.45, delay: index * 0.07 }}
           >
-            <div className="web3-block-header">
-              <span className="web3-block-id">{block.code}</span>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, marginBottom: 10 }}>
+              <h3 style={{ margin: 0 }}>{block.title}</h3>
               <span className="web3-badge">{block.tag}</span>
             </div>
-            <h3>{block.title}</h3>
             <ul>
               {block.items.map((item) => (
                 <Motion.li
