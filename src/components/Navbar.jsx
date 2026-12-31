@@ -17,9 +17,10 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem("portfolio-theme") === "gray" ? "gray" : "dark";
+      const saved = localStorage.getItem("portfolio-theme");
+      return saved === "gray" || saved === "white" || saved === "dark" ? saved : "white";
     } catch {
-      return "dark";
+      return "white";
     }
   });
 
@@ -32,7 +33,9 @@ export default function Navbar() {
     }
   }, [theme]);
 
-  const toggleTheme = () => setTheme((prev) => (prev === "dark" ? "gray" : "dark"));
+  const toggleTheme = () =>
+    setTheme((prev) => (prev === "dark" ? "gray" : prev === "gray" ? "white" : "dark"));
+  const nextThemeLabel = theme === "dark" ? "Gray" : theme === "gray" ? "White" : "Original";
   const toggleMenu = () => setIsOpen((prev) => !prev);
   const closeMenu = () => setIsOpen(false);
 
@@ -111,12 +114,10 @@ export default function Navbar() {
               onClick={toggleTheme}
               className="theme-toggle-btn"
               aria-label="Toggle background theme"
-              title={theme === "dark" ? "Switch to Gray & White" : "Switch to Original"}
+              title={`Switch to ${nextThemeLabel} Theme`}
             >
-              {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
-              <span className="theme-toggle-label">
-                {theme === "dark" ? "Gray" : "Original"}
-              </span>
+              {theme === "white" ? <Moon size={15} /> : <Sun size={15} />}
+              <span className="theme-toggle-label">{nextThemeLabel}</span>
             </button>
 
             <button

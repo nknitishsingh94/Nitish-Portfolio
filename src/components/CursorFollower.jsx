@@ -25,14 +25,23 @@ export default function CursorFollower() {
     let rafId = null
 
     const getPalette = () => {
-      const isGray = document.documentElement.getAttribute('data-theme') === 'gray'
-      if (isGray) {
+      const theme = document.documentElement.getAttribute('data-theme')
+      if (theme === 'white') {
         return {
           ribbonStart: 'rgba(15, 23, 42, 0)',
           ribbonMid: 'rgba(71, 85, 105, 0.35)',
           ribbonEnd: 'rgba(15, 23, 42, 0.72)',
           sparkColors: ['#0f172a', '#475569', '#94a3b8'],
           glow: 'rgba(15, 23, 42, 0.14)',
+        }
+      }
+      if (theme === 'gray') {
+        return {
+          ribbonStart: 'rgba(156, 163, 175, 0)',
+          ribbonMid: 'rgba(209, 213, 219, 0.5)',
+          ribbonEnd: 'rgba(243, 244, 246, 0.9)',
+          sparkColors: ['#f3f4f6', '#d1d5db', '#9ca3af'],
+          glow: 'rgba(229, 231, 235, 0.3)',
         }
       }
       return {
